@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneTake Production | Estudio de Producción Musical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #7A6230;
+    --black: #0A0A0A;
+    --surface: #111111;
+    --surface2: #181818;
+    --surface3: #222222;
+    --text: #F0EDE6;
+    --text-muted: #888880;
+    --text-dim: #555550;
+    --border: rgba(201,168,76,0.15);
+    --border-hover: rgba(201,168,76,0.4);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .display { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 400; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    padding: 0.6rem 1.4rem;
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(160deg, #0A0A0A 0%, #111111 50%, #0D0D0D 100%);
+    z-index: 0;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.8) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-number {
+    position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(180px, 22vw, 320px);
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.08);
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    position: relative; z-index: 2;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    position: relative; z-index: 2;
+    font-size: clamp(3.5rem, 7vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    margin-bottom: 2rem;
+    max-width: 900px;
+  }
+  .hero-title em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    position: relative; z-index: 2;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .hero-actions { position: relative; z-index: 2; display: flex; align-items: center; gap: 2rem; }
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.25); }
+  .btn-secondary {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--gold); }
+  .btn-secondary::after { content: '→'; }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 4rem;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 0.5px solid var(--border);
+    max-width: 600px;
+  }
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .hero-stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--gold); font-style: normal; }
+
+  /* SERVICES */
+  .services { background: var(--surface); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    padding: 3rem 2.5rem;
+    background: var(--surface);
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:hover { background: var(--surface2); }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    margin-bottom: 2rem;
+  }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .service-tag {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+    border: 0.5px solid var(--border);
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-step {
+    padding: 2.5rem 2rem 2.5rem 0;
+    position: relative;
+  }
+  .process-step::after {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    right: 0;
+    width: 1px;
+    height: 60px;
+    background: var(--border);
+  }
+  .process-step:last-child::after { display: none; }
+  .process-step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .process-step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+  .process-step-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* PODCAST */
+  .podcast { background: var(--surface); }
+  .podcast-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .podcast-art {
+    position: relative;
+  }
+  .podcast-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .podcast-cover-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 80% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .podcast-cover-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--gold);
+    opacity: 0.15;
+    user-select: none;
+  }
+  .podcast-mic {
+    font-size: 5rem;
+    position: relative; z-index: 2;
+  }
+  .podcast-badge {
+    position: absolute;
+    bottom: -1rem; right: -1rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+  }
+  .podcast-platforms {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .platform-pill {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* MONETIZATION */
+  .mono-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+  .mono-card {
+    background: var(--black);
+    padding: 3rem;
+  }
+  .mono-card-icon { font-size: 2rem; margin-bottom: 1.5rem; }
+  .mono-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .mono-card-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+  .mono-card-timeline {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-left: 2px solid var(--gold);
+    padding-left: 0.75rem;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    padding: 7rem 4rem;
+  }
+  .contact-info { }
+  .contact-detail {
+    margin-top: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .contact-item {
+    display: flex; flex-direction: column; gap: 0.2rem;
+  }
+  .contact-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+  }
+  .contact-value {
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .form-input, .form-select, .form-textarea {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-select { appearance: none; cursor: pointer; }
+  .form-submit {
+    padding: 1rem 2rem;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 0.5px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .footer-logo span { color: var(--text-dim); }
+  .footer-copy { font-size: 0.8rem; color: var(--text-dim); }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .footer-social a { color: var(--text-dim); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-title { animation: fadeUp 0.6s 0.15s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.25s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.35s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.45s ease both; }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 0.75rem 0;
+    white-space: nowrap;
+  }
+  .ticker {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker span {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    padding: 0 2.5rem;
+  }
+  .ticker span::before { content: '◆ '; opacity: 0.5; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* WAVEFORM decoration */
+  .waveform {
+    display: flex; align-items: center; gap: 3px;
+    height: 40px;
+    margin-bottom: 2rem;
+  }
+  .wave-bar {
+    width: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    opacity: 0.6;
+    animation: wave 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes wave {
+    0% { height: 4px; opacity: 0.3; }
+    100% { height: 100%; opacity: 0.8; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-number { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .podcast-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .mono-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">One<span>Take</span> <span style="color:var(--text-dim); font-weight:400; font-size:0.85rem; letter-spacing:0.02em;">Production</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://www.instagram.com/onetakeproduccion/" target="_blank" class="nav-cta">Instagram ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">01</div>
+
+  <p class="hero-eyebrow">Estudio de Producción Musical · Puebla</p>
+  <h1 class="hero-title">
+    Tu sonido.<br>
+    <em>Sin límites.</em><br>
+    Un take.
+  </h1>
+  <p class="hero-sub">
+    Producción musical profesional, grabación, mezcla, mastering y podcast. Llevamos tu proyecto al siguiente nivel desde Puebla hasta donde quieras llegar.
+  </p>
+  <div class="hero-actions">
+    <a href="#contacto" class="btn-primary">Agenda tu sesión</a>
+    <a href="#servicios" class="btn-secondary">Ver servicios</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">Producción original</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">1:1</div>
+      <div class="hero-stat-label">Atención personalizada</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">Live</div>
+      <div class="hero-stat-label">Podcast en estudio</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span>Grabación</span><span>Mezcla</span><span>Mastering</span><span>Producción</span><span>Podcast</span><span>Beat Making</span><span>Mix & Master</span><span>Estudio en Puebla</span><span>Grabación</span><span>Mezcla</span><span>Mastering</span><span>Producción</span><span>Podcast</span><span>Beat Making</span><span>Mix & Master</span><span>Estudio en Puebla</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <p class="section-eyebrow">Lo que hacemos</p>
+  <h2 class="section-title">Servicios <em>de estudio</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🎚️</div>
+      <h3 class="service-title">Producción Musical</h3>
+      <p class="service-desc">Desde el concepto hasta el master final. Arreglamos, producimos y terminamos tu proyecto con la calidad que merece.</p>
+      <div class="service-tags">
+        <span class="service-tag">Beat Making</span>
+        <span class="service-tag">Arreglos</span>
+        <span class="service-tag">Composición</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🎙️</div>
+      <h3 class="service-title">Grabación</h3>
+      <p class="service-desc">Espacio acústico profesional. Voces, instrumentos, bandas. Capturamos tu sonido con el equipo y la experiencia correcta.</p>
+      <div class="service-tags">
+        <span class="service-tag">Voz</span>
+        <span class="service-tag">Instrumentos</span>
+        <span class="service-tag">Bandas</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🎛️</div>
+      <h3 class="service-title">Mezcla y Mastering</h3>
+      <p class="service-desc">Llevamos tu audio al nivel profesional para competir en cualquier plataforma de streaming. Sonido que impacta desde el primer segundo.</p>
+      <div class="service-tags">
+        <span class="service-tag">Mix</span>
+        <span class="service-tag">Master</span>
+        <span class="service-tag">Stem Mastering</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">🎧</div>
+      <h3 class="service-title">Podcast en Estudio</h3>
+      <p class="service-desc">Grabación de podcast con calidad de radio. Edición, mezcla y distribución incluidas. Haz que tu voz llegue a miles.</p>
+      <div class="service-tags">
+        <span class="service-tag">Grabación</span>
+        <span class="service-tag">Edición</span>
+        <span class="service-tag">Distribución</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">📱</div>
+      <h3 class="service-title">Contenido para Redes</h3>
+      <p class="service-desc">Reels musicales, sesiones en vivo, behind the scenes. Contenido visual y sonoro pensado para Instagram, TikTok y YouTube.</p>
+      <div class="service-tags">
+        <span class="service-tag">Reels</span>
+        <span class="service-tag">Sessions</span>
+        <span class="service-tag">BTS</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon">🚀</div>
+      <h3 class="service-title">Distribución Digital</h3>
+      <p class="service-desc">Coloca tu música en Spotify, Apple Music, YouTube y más de 50 plataformas. Que el mundo escuche lo que creas.</p>
+      <div class="service-tags">
+        <span class="service-tag">Spotify</span>
+        <span class="service-tag">Apple Music</span>
+        <span class="service-tag">DistroKid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proceso" style="background: var(--black);">
+  <p class="section-eyebrow">Cómo trabajamos</p>
+  <h2 class="section-title">El proceso <em>OneTake</em></h2>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="process-step-num">01</div>
+      <h3 class="process-step-title">Concepto</h3>
+      <p class="process-step-desc">Conversamos sobre tu visión, estilo y referencias. Definimos el sonido antes de entrar al estudio.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">02</div>
+      <h3 class="process-step-title">Producción</h3>
+      <p class="process-step-desc">Grabación y producción en sesión. Trabajamos rápido sin perder calidad. Un take cuando se puede.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">03</div>
+      <h3 class="process-step-title">Mix & Master</h3>
+      <p class="process-step-desc">Post-producción completa. Tu música suena en todas las plataformas con la potencia que merece.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">04</div>
+      <h3 class="process-step-title">Lanzamiento</h3>
+      <p class="process-step-desc">Te ayudamos con distribución, contenido para redes y estrategia de lanzamiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="podcast" id="podcast">
+  <p class="section-eyebrow">Podcast</p>
+  <div class="podcast-inner">
+    <div>
+      <h2 class="section-title">Tu podcast<br><em>merece sonar</em><br>profesional</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8; margin-top: 1.5rem; max-width: 440px;">
+        Contamos con el setup completo para grabar tu podcast con calidad de radio. Espacio adaptado, iluminación, equipo de audio de nivel y edición profesional incluida.
+      </p>
+      <div style="margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+          <span style="color: var(--gold);">✦</span> Hasta 4 micrófonos simultáneos
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+          <span style="color: var(--gold);">✦</span> Edición y cortes incluidos
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+          <span style="color: var(--gold);">✦</span> Intro y outro musical personalizado
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+          <span style="color: var(--gold);">✦</span> Distribución a Spotify, Apple Podcasts y más
+        </div>
+      </div>
+      <div class="podcast-platforms">
+        <span class="platform-pill">Spotify</span>
+        <span class="platform-pill">Apple Podcasts</span>
+        <span class="platform-pill">YouTube</span>
+        <span class="platform-pill">Amazon Music</span>
+      </div>
+    </div>
+    <div class="podcast-art">
+      <div class="podcast-cover">
+        <div class="podcast-cover-bg"></div>
+        <div class="podcast-cover-text" style="position:absolute; bottom:1rem; right:1rem; font-size:5rem; opacity:0.06;">OT</div>
+        <div class="podcast-mic">🎙️</div>
+      </div>
+      <div class="podcast-badge">En vivo desde el estudio</div>
+    </div>
+  </div>
+</section>
+
+<!-- MONETIZATION -->
+<section style="background: var(--black);">
+  <p class="section-eyebrow">Monetización</p>
+  <h2 class="section-title">Cómo <em>generar ingresos</em><br>desde el estudio</h2>
+  <div class="mono-grid">
+    <div class="mono-card">
+      <div class="mono-card-icon">🎵</div>
+      <h3 class="mono-card-title">Regalías por Streaming</h3>
+      <p class="mono-card-desc">Distribuye tu catálogo y el de tus clientes en todas las plataformas. Las regalías acumulan mes a mes de forma pasiva.</p>
+      <p class="mono-card-timeline">Ingresos desde el mes 1</p>
+    </div>
+    <div class="mono-card">
+      <div class="mono-card-icon">📦</div>
+      <h3 class="mono-card-title">Paquetes de Estudio</h3>
+      <p class="mono-card-desc">Paquetes cerrados: grabación + mezcla + master + distribución. Precios accesibles para artistas emergentes en Puebla y CDMX.</p>
+      <p class="mono-card-timeline">Ingresos directos inmediatos</p>
+    </div>
+    <div class="mono-card">
+      <div class="mono-card-icon">🤝</div>
+      <h3 class="mono-card-title">Colaboraciones de Marca</h3>
+      <p class="mono-card-desc">Con audiencia en crecimiento en Instagram, conecta con marcas de audio, equipo musical o cultura urbana. Sponsorships + posts pagados.</p>
+      <p class="mono-card-timeline">A partir de 5k seguidores</p>
+    </div>
+    <div class="mono-card">
+      <div class="mono-card-icon">🎓</div>
+      <h3 class="mono-card-title">Talleres y Clínicas</h3>
+      <p class="mono-card-desc">Cursos de producción, masterclasses de mezcla, talleres de podcast. Ingresos adicionales usando el espacio del estudio en tiempos muertos.</p>
+      <p class="mono-card-timeline">A partir del mes 2-3</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="contact-info">
+    <p class="section-eyebrow">Contacto</p>
+    <h2 class="section-title" style="font-size: 2.5rem;">Hagamos algo<br><em>increíble</em><br>juntos</h2>
+    <div class="contact-detail">
+      <div class="contact-item">
+        <span class="contact-label">Ubicación</span>
+        <span class="contact-value">Puebla, México</span>
+        <span style="font-size:0.8rem; color:var(--text-dim); margin-top:0.15rem;">Próximamente: CDMX</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Instagram</span>
+        <a href="https://www.instagram.com/onetakeproduccion/" target="_blank" style="color: var(--gold); font-size: 1rem; text-decoration: none;">@onetakeproduccion ↗</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Horario</span>
+        <span class="contact-value">Lunes – Sábado, 10am – 9pm</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 2rem;">Agenda tu sesión</p>
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Nombre artístico / Proyecto</label>
+        <input type="text" class="form-input" placeholder="Tu nombre o proyecto">
+      </div>
+      <div class="form-group">
+        <label class="form-label">WhatsApp / Instagram</label>
+        <input type="text" class="form-input" placeholder="+52 222...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">¿Qué necesitas?</label>
+        <select class="form-select form-input">
+          <option value="">Selecciona un servicio...</option>
+          <option>Producción Musical</option>
+          <option>Grabación</option>
+          <option>Mezcla y Mastering</option>
+          <option>Podcast</option>
+          <option>Contenido para Redes</option>
+          <option>Distribución Digital</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cuéntanos tu proyecto</label>
+        <textarea class="form-textarea" placeholder="Género, referencias, fecha que tienes en mente..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('¡Mensaje enviado! Te contactaremos muy pronto.')">Enviar mensaje ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">One<span>Take</span> Production</div>
+  <p class="footer-copy">© 2025 OneTake Production. Puebla, México.</p>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/onetakeproduccion/" target="_blank">Instagram</a>
+    <a href="#podcast">Podcast</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</footer>
+
+</body>
+</html>
